@@ -1,12 +1,14 @@
 export interface RestaurantConfig {
   name: string;
   tagline: string;
+  orderOnlineUrl: string; // Toast Online Ordering official URL
   location: {
     city: string;
     state: string;
     country: string;
-    fullAddress?: string; // Loaded from verified data or Wix
-    googleMapsUrl?: string;
+    fullAddress: string;
+    streetAddress: string;
+    googleMapsUrl: string;
   };
   contact: {
     phone?: string;
@@ -29,12 +31,17 @@ export interface RestaurantConfig {
 export const siteConfig: RestaurantConfig = {
   name: "D&N Brazilian Cuisine",
   tagline: "Authentic Brazilian Flavors",
+  // Official Toast Online Ordering link
+  orderOnlineUrl:
+    "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   location: {
     city: "Buzzards Bay",
     state: "MA",
     country: "USA",
-    fullAddress: "Buzzards Bay, MA, USA", // Pending owner exact street address
-    googleMapsUrl: "https://maps.google.com/?q=Buzzards+Bay,+MA",
+    streetAddress: "340 Main Street",
+    fullAddress: "340 Main Street, Buzzards Bay, MA 02532",
+    googleMapsUrl:
+      "https://maps.google.com/?q=340+Main+Street,+Buzzards+Bay,+MA+02532",
   },
   contact: {
     phone: undefined, // Configurable: provided when confirmed
@@ -72,7 +79,6 @@ export interface MenuItem {
   image: string;
   category: "plates" | "portions" | "sandwiches" | "desserts";
   isLoved?: boolean;
-  isDemo?: boolean;
   optionGroups?: MenuItemOptionGroup[];
 }
 
@@ -115,101 +121,54 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   },
 ];
 
-// DEMO / Concept Mockup Data (Tagged clearly as DEMO until official Wix live catalog syncs)
-export const DEMO_MENU_ITEMS: MenuItem[] = [
+// Visual Showcase Menu Items (Curated selection aligned with the visual identity)
+export const MENU_ITEMS: MenuItem[] = [
   {
-    id: "demo-picanha-plate",
+    id: "picanha-plate",
     name: "Picanha Plate",
-    description: "Tender grilled top sirloin steak served with traditional rice, seasoned black beans, farofa and vinagrete.",
+    description:
+      "Tender grilled top sirloin steak served with traditional rice, seasoned black beans, farofa and vinagrete.",
     price: 24.95,
     image: "/assets/dn/04_most_loved_dishes/favorite-picanha-plate.webp",
     category: "plates",
     isLoved: true,
-    isDemo: true,
-    optionGroups: [
-      {
-        id: "meat-temp",
-        name: "Meat Temperature",
-        required: true,
-        options: [
-          { id: "rare", name: "Rare", price: 0 },
-          { id: "med-rare", name: "Medium Rare", price: 0 },
-          { id: "medium", name: "Medium", price: 0 },
-          { id: "well-done", name: "Well Done", price: 0 },
-        ],
-      },
-      {
-        id: "sides-add",
-        name: "Add Extras",
-        required: false,
-        options: [
-          { id: "extra-farofa", name: "Extra Farofa", price: 2.5 },
-          { id: "extra-vinagrete", name: "Extra Vinagrete", price: 2.0 },
-          { id: "fried-egg", name: "Fried Egg on top", price: 1.75 },
-        ],
-      },
-    ],
   },
   {
-    id: "demo-chicken-parmigiana",
+    id: "chicken-parmigiana",
     name: "Chicken Parmigiana",
-    description: "Crispy breaded chicken cutlet topped with rich marinara sauce, melted mozzarella, served with rice and fries.",
+    description:
+      "Crispy breaded chicken cutlet topped with rich marinara sauce, melted mozzarella, served with rice and fries.",
     price: 19.95,
     image: "/assets/dn/04_most_loved_dishes/favorite-chicken-parmigiana.webp",
     category: "plates",
     isLoved: true,
-    isDemo: true,
-    optionGroups: [
-      {
-        id: "extra-cheese",
-        name: "Cheese & Sides",
-        required: false,
-        options: [
-          { id: "extra-mozzarella", name: "Extra Mozzarella", price: 2.5 },
-          { id: "extra-fries", name: "Sub for House Salad", price: 0 },
-        ],
-      },
-    ],
   },
   {
-    id: "demo-brazilian-sandwich",
+    id: "brazilian-sandwich",
     name: "Brazilian Sandwich",
-    description: "Classic Brazilian X-Tudo loaded with grilled beef patty, melted cheese, ham, egg, crispy potato sticks and house mayo.",
+    description:
+      "Classic Brazilian X-Tudo loaded with grilled beef patty, melted cheese, ham, egg, crispy potato sticks and house mayo.",
     price: 15.5,
     image: "/assets/dn/04_most_loved_dishes/favorite-brazilian-sandwich.webp",
     category: "sandwiches",
     isLoved: true,
-    isDemo: true,
-    optionGroups: [
-      {
-        id: "mayo-options",
-        name: "House Mayo",
-        required: false,
-        options: [
-          { id: "mayo-on-side", name: "Mayo on the side", price: 0 },
-          { id: "extra-mayo", name: "Extra Green Garlic Mayo", price: 1.5 },
-          { id: "bacon-add", name: "Crispy Bacon", price: 2.5 },
-        ],
-      },
-    ],
   },
   {
-    id: "demo-frango-passarinho",
+    id: "frango-passarinho",
     name: "Frango a Passarinho",
-    description: "Crispy golden fried bone-in chicken bites seasoned with garlic and fresh herbs, served with lime wedges.",
+    description:
+      "Crispy golden fried bone-in chicken bites seasoned with garlic and fresh herbs, served with lime wedges.",
     price: 16.95,
     image: "/assets/dn/03_our_menu/menu-portions-frango.webp",
     category: "portions",
-    isDemo: true,
   },
   {
-    id: "demo-pudim",
+    id: "pudim",
     name: "Pudim de Leite Condensado",
-    description: "Silky traditional Brazilian flan with rich amber caramel syrup. Velvety and decadent.",
+    description:
+      "Silky traditional Brazilian flan with rich amber caramel syrup. Velvety and decadent.",
     price: 7.5,
     image: "/assets/dn/03_our_menu/menu-desserts-pudim.webp",
     category: "desserts",
-    isDemo: true,
   },
 ];
-

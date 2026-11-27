@@ -1,22 +1,17 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { MenuItem } from "@/lib/config/site";
-import { useCart } from "@/lib/cart/CartContext";
+import { MenuItem, siteConfig } from "@/lib/config/site";
 
 interface MostLovedDishesProps {
   items: MenuItem[];
-  isDemoMode: boolean;
 }
 
-export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
-  const { addToCart } = useCart();
+export function MostLovedDishes({ items }: MostLovedDishesProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedItemForModal, setSelectedItemForModal] = useState<MenuItem | null>(null);
 
-  // Sync scroll position with active dot indicator
   const handleScroll = () => {
     if (carouselRef.current) {
       const scrollLeft = carouselRef.current.scrollLeft;
@@ -32,18 +27,10 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
     if (carouselRef.current && carouselRef.current.children[index]) {
       const card = carouselRef.current.children[index] as HTMLElement;
       carouselRef.current.scrollTo({
-        left: card.offsetLeft - 20, // account for container padding
+        left: card.offsetLeft - 20,
         behavior: "smooth",
       });
       setActiveIndex(index);
-    }
-  };
-
-  const handleAddClick = (dish: MenuItem) => {
-    if (dish.optionGroups && dish.optionGroups.length > 0) {
-      setSelectedItemForModal(dish);
-    } else {
-      addToCart(dish, 1);
     }
   };
 
@@ -105,10 +92,7 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
         </div>
       </div>
 
-      {/* Carousel Container:
-          On mobile: bleed out with 20px padding, 85vw card width, showing peek of next card.
-          On desktop: neatly constrained within 1320px container.
-      */}
+      {/* Carousel Container */}
       <div className="w-full max-w-[1320px] mx-auto md:px-6 lg:px-8">
         <div
           ref={carouselRef}
@@ -125,7 +109,6 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
               key={dish.id}
               className="w-[84vw] max-w-[340px] md:max-w-none md:w-[360px] lg:w-[380px] snap-start shrink-0 flex flex-col"
             >
-              {/* Card Container: Clean, Solid Surface, Crisp 14px radius, no loud glow */}
               <div className="bg-[#161413] rounded-2xl overflow-hidden border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col h-full">
                 {/* Gastronomic Photography: 4:3 Aspect Ratio */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1D1B1A]">
@@ -136,11 +119,9 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
                     sizes="(max-width: 640px) 85vw, (max-width: 1024px) 360px, 380px"
                     className="object-cover transition-transform duration-500 ease-out hover:scale-105"
                   />
-                  {dish.isDemo && (
-                    <span className="absolute top-3 left-3 bg-[#100F0E]/85 border border-white/10 text-[#E7B847] text-[10px] uppercase font-medium tracking-wider px-2 py-0.5 rounded-full backdrop-blur-sm">
-                      D&N Selection
-                    </span>
-                  )}
+                  <span className="absolute top-3 left-3 bg-[#100F0E]/85 border border-white/10 text-[#E7B847] text-[10px] uppercase font-medium tracking-wider px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    D&N Selection
+                  </span>
                 </div>
 
                 {/* Card Editorial Info */}
@@ -152,12 +133,12 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
                     </h3>
 
                     {/* Short Description */}
-                    <p className="text-[13px] sm:text-14px text-[#F3EEE5]/70 line-clamp-2 leading-relaxed font-light">
+                    <p className="text-[13px] sm:text-[14px] text-[#F3EEE5]/70 line-clamp-2 leading-relaxed font-light">
                       {dish.description}
                     </p>
                   </div>
 
-                  {/* Price & Commercial CTA */}
+                  {/* Price & Commercial CTA -> Toast Online Ordering */}
                   <div className="pt-2 border-t border-white/[0.06] space-y-3">
                     <div className="flex items-baseline justify-between">
                       <span className="text-[11px] uppercase tracking-wider text-[#F3EEE5]/50">
@@ -168,21 +149,22 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
                       </span>
                     </div>
 
-                    {/* High Usability CTA: 44px min-height, solid gold, black text, clean linear icon */}
-                    <button
-                      onClick={() => handleAddClick(dish)}
+                    <a
+                      href={siteConfig.orderOnlineUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-[13px] tracking-wide uppercase transition-all flex items-center justify-center gap-2 shadow-sm"
                     >
                       <div className="relative w-4 h-4 shrink-0">
                         <Image
-                          src="/assets/dn/07_icons/ink/icon-plus-ink.webp"
+                          src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
                           alt=""
                           fill
                           className="object-contain"
                         />
                       </div>
-                      <span>Add to Order</span>
-                    </button>
+                      <span>Order Now</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -190,7 +172,7 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
           ))}
         </div>
 
-        {/* Discrete Position Indicators (Mobile & Tablet) */}
+        {/* Position Indicators */}
         <div className="flex items-center justify-center gap-1.5 mt-4">
           {items.map((_, i) => (
             <button
@@ -204,134 +186,6 @@ export function MostLovedDishes({ items, isDemoMode }: MostLovedDishesProps) {
           ))}
         </div>
       </div>
-
-      {/* Options Modal for dishes with customizations */}
-      {selectedItemForModal && (
-        <CustomizationModal
-          dish={selectedItemForModal}
-          onClose={() => setSelectedItemForModal(null)}
-          onConfirm={(dish, qty, options) => {
-            addToCart(dish, qty, options);
-            setSelectedItemForModal(null);
-          }}
-        />
-      )}
     </section>
-  );
-}
-
-// Modal for dish customization options with clean mobile ergonomics
-function CustomizationModal({
-  dish,
-  onClose,
-  onConfirm,
-}: {
-  dish: MenuItem;
-  onClose: () => void;
-  onConfirm: (
-    dish: MenuItem,
-    quantity: number,
-    selectedOptions: { groupName: string; optionName: string; price: number }[]
-  ) => void;
-}) {
-  const [quantity, setQuantity] = useState(1);
-  const [selectedOptions, setSelectedOptions] = useState<{
-    [groupName: string]: { name: string; price: number };
-  }>({});
-
-  const handleOptionSelect = (groupName: string, optionName: string, price: number) => {
-    setSelectedOptions((prev) => ({
-      ...prev,
-      [groupName]: { name: optionName, price },
-    }));
-  };
-
-  const handleAdd = () => {
-    const optionsArray = Object.entries(selectedOptions).map(([group, opt]) => ({
-      groupName: group,
-      optionName: opt.name,
-      price: opt.price,
-    }));
-    onConfirm(dish, quantity, optionsArray);
-  };
-
-  const totalPerUnit =
-    dish.price +
-    Object.values(selectedOptions).reduce((acc, opt) => acc + opt.price, 0);
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-lg bg-[#161413] border-t sm:border border-white/10 rounded-t-2xl sm:rounded-2xl p-5 sm:p-6 text-[#F3EEE5] shadow-2xl z-10 max-h-[85vh] overflow-y-auto">
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <h3 className="font-serif text-2xl text-white">{dish.name}</h3>
-            <p className="text-xs text-[#F3EEE5]/70 mt-1">{dish.description}</p>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#F3EEE5]/60 hover:text-white"
-          >
-            ✕
-          </button>
-        </div>
-
-        {dish.optionGroups?.map((group) => (
-          <div key={group.id} className="py-3.5 border-t border-white/10">
-            <h4 className="text-xs font-semibold text-[#E7B847] mb-2 uppercase tracking-wider">
-              {group.name} {group.required && <span className="text-red-400">*</span>}
-            </h4>
-            <div className="space-y-2">
-              {group.options.map((opt) => {
-                const isSelected = selectedOptions[group.name]?.name === opt.name;
-                return (
-                  <label
-                    key={opt.id}
-                    onClick={() => handleOptionSelect(group.name, opt.name, opt.price)}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-sm cursor-pointer transition-colors ${
-                      isSelected
-                        ? "border-[#E7B847] bg-[#E7B847]/10 text-white"
-                        : "border-white/10 hover:border-white/20 text-[#F3EEE5]/80 bg-white/[0.02]"
-                    }`}
-                  >
-                    <span>{opt.name}</span>
-                    <span className="text-xs text-[#E7B847] font-medium">
-                      {opt.price > 0 ? `+$${opt.price.toFixed(2)}` : "Included"}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-
-        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-          <div className="flex items-center border border-white/10 rounded-xl bg-black/40 min-h-[44px]">
-            <button
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="px-3.5 py-2 text-sm text-white/80 hover:text-[#E7B847]"
-              aria-label="Decrease"
-            >
-              -
-            </button>
-            <span className="px-2.5 py-2 text-sm font-semibold">{quantity}</span>
-            <button
-              onClick={() => setQuantity((q) => q + 1)}
-              className="px-3.5 py-2 text-sm text-white/80 hover:text-[#E7B847]"
-              aria-label="Increase"
-            >
-              +
-            </button>
-          </div>
-
-          <button
-            onClick={handleAdd}
-            className="flex-1 min-h-[44px] py-2.5 px-5 rounded-xl bg-[#E7B847] hover:bg-[#F3CE70] text-[#100F0E] font-semibold text-xs uppercase tracking-wider transition-all"
-          >
-            Add to Order • ${(totalPerUnit * quantity).toFixed(2)}
-          </button>
-        </div>
-      </div>
-    </div>
   );
 }

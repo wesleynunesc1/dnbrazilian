@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/lib/cart/CartContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CartDrawer } from "@/components/cart/CartDrawer";
 import { RestaurantStructuredData } from "@/components/seo/RestaurantStructuredData";
 
 const playfair = Playfair_Display({
@@ -112,12 +110,9 @@ export default function RootLayout({
         <RestaurantStructuredData />
       </head>
       <body className="bg-[#100F0E] text-[#F3EEE5] min-h-screen flex flex-col selection:bg-[#E7B847] selection:text-[#100F0E]">
-        <CartProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

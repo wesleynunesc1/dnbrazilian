@@ -4,12 +4,10 @@ import { MostLovedDishes } from "@/components/sections/MostLovedDishes";
 import { BrazilianStory } from "@/components/sections/BrazilianStory";
 import { OrderSteps } from "@/components/sections/OrderSteps";
 import { VisitUs } from "@/components/sections/VisitUs";
-import { getMostLovedDishes } from "@/lib/wix/menuService";
-
-
+import { getMostLovedDishes } from "@/lib/menu/menuService";
 
 export default async function HomePage() {
-  const { items: lovedDishes, isDemoMode } = await getMostLovedDishes();
+  const { items: lovedDishes } = await getMostLovedDishes();
 
   return (
     <>
@@ -20,7 +18,7 @@ export default async function HomePage() {
       <OurMenu />
 
       {/* 03 Most Loved Dishes Carousel */}
-      <MostLovedDishes items={lovedDishes} isDemoMode={isDemoMode} />
+      <MostLovedDishes items={lovedDishes} />
 
       {/* 04 Our Brazilian Story Section */}
       <BrazilianStory />

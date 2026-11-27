@@ -1,16 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 
-export function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export function Footer() {
+  const currentYear = useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
 
   return (
     <footer className="bg-[#0D0C0B] border-t border-white/[0.08] text-[#F3EEE5] pt-12 md:pt-16 pb-10">
@@ -48,9 +50,15 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/menu" className="hover:text-[#E7B847] transition-colors">
-                  Order Online
-                </Link>
+                <a
+                  href={siteConfig.orderOnlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E7B847] transition-colors inline-flex items-center gap-1 text-[#E7B847]"
+                >
+                  <span>Order Online</span>
+                  <span className="text-xs">↗</span>
+                </a>
               </li>
               <li>
                 <Link href="/#about" className="hover:text-[#E7B847] transition-colors">
@@ -95,7 +103,7 @@ export function Footer() {
                     className="object-contain"
                   />
                 </div>
-                <span>Buzzards Bay, Massachusetts, USA</span>
+                <span>{siteConfig.location.fullAddress}</span>
               </div>
 
               {siteConfig.contact.phone && (
@@ -173,7 +181,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <span>Buzzards Bay, MA</span>
             <span>•</span>
-            <span className="text-[#E7B847]/70">Wix Headless Powered</span>
+            <span className="text-[#E7B847]/70">Authentic Flavors</span>
           </div>
         </div>
       </div>

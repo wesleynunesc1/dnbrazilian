@@ -4,11 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCart } from "@/lib/cart/CartContext";
+import { siteConfig } from "@/lib/config/site";
 
 export function Header() {
   const pathname = usePathname();
-  const { toggleCart, totalItemCount } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -23,7 +22,7 @@ export function Header() {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Menu", href: "/menu" },
-    { label: "Order Online", href: "/menu" },
+    { label: "Order Online", href: siteConfig.orderOnlineUrl, external: true },
     { label: "About Us", href: "/#about" },
     { label: "Contact", href: "/#contact" },
   ];
@@ -37,7 +36,7 @@ export function Header() {
       }`}
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo: Clean and well-proportioned */}
+        {/* Brand Logo */}
         <Link href="/" className="relative flex items-center">
           <div className="relative w-[120px] h-[40px] sm:w-[145px] sm:h-[48px]">
             <Image
@@ -54,11 +53,26 @@ export function Header() {
         <nav className="hidden md:flex items-center gap-8 lg:gap-10">
           {navLinks.map((link) => {
             const isActive =
-              link.href === "/"
+              !link.external &&
+              (link.href === "/"
                 ? pathname === "/"
                 : pathname.startsWith(link.href) &&
                   link.href !== "/#about" &&
-                  link.href !== "/#contact";
+                  link.href !== "/#contact");
+
+            if (link.external) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 text-[#F3EEE5]/80 hover:text-[#E7B847]"
+                >
+                  {link.label}
+                </a>
+              );
+            }
 
             return (
               <Link
@@ -77,51 +91,13 @@ export function Header() {
           })}
         </nav>
 
-        {/* Desktop Actions */}
+        {/* Desktop CTA */}
         <div className="hidden sm:flex items-center gap-4 lg:gap-5">
-          {/* User profile icon */}
-          <button
-            type="button"
-            className="w-10 h-10 flex items-center justify-center text-[#F3EEE5]/80 hover:text-[#E7B847] transition-colors rounded-full hover:bg-white/5"
-            title="User Account"
-            aria-label="User Account"
-          >
-            <div className="relative w-4 h-4">
-              <Image
-                src="/assets/dn/07_icons/white/icon-user-profile-white.webp"
-                alt="Account"
-                fill
-                className="object-contain opacity-80 hover:opacity-100"
-              />
-            </div>
-          </button>
-
-          {/* Cart button */}
-          <button
-            type="button"
-            onClick={toggleCart}
-            className="relative w-10 h-10 flex items-center justify-center text-[#F3EEE5]/80 hover:text-[#E7B847] transition-colors rounded-full hover:bg-white/5"
-            aria-label="Shopping Cart"
-          >
-            <div className="relative w-4 h-4">
-              <Image
-                src="/assets/dn/07_icons/white/icon-shopping-cart-white.webp"
-                alt="Cart"
-                fill
-                className="object-contain opacity-80 hover:opacity-100"
-              />
-            </div>
-            {totalItemCount > 0 && (
-              <span className="absolute top-1 right-1 bg-[#E7B847] text-[#100F0E] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">
-                {totalItemCount}
-              </span>
-            )}
-          </button>
-
-          {/* Order Online CTA */}
-          <Link
-            href="/menu"
-            className="hidden lg:inline-flex items-center justify-center gap-2 bg-[#E7B847] hover:bg-[#F3CE70] text-[#100F0E] font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full shadow-md transition-all"
+          <a
+            href={siteConfig.orderOnlineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full shadow-md transition-all duration-200"
           >
             <span className="relative w-3.5 h-3.5">
               <Image
@@ -132,31 +108,19 @@ export function Header() {
               />
             </span>
             <span>Order Online</span>
-          </Link>
+          </a>
         </div>
 
-        {/* Mobile Actions: Touch target >= 44px */}
-        <div className="flex sm:hidden items-center gap-1">
-          <button
-            type="button"
-            onClick={toggleCart}
-            className="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F3EEE5] active:bg-white/5 rounded-full"
-            aria-label="Cart"
+        {/* Mobile Actions */}
+        <div className="flex sm:hidden items-center gap-2">
+          <a
+            href={siteConfig.orderOnlineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#E7B847] active:bg-[#F3CE70] text-[#100F0E] font-semibold text-[11px] tracking-wider uppercase px-3 py-1.5 rounded-full"
           >
-            <div className="relative w-5 h-5">
-              <Image
-                src="/assets/dn/07_icons/white/icon-shopping-cart-white.webp"
-                alt="Cart"
-                fill
-                className="object-contain"
-              />
-            </div>
-            {totalItemCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 bg-[#E7B847] text-[#100F0E] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">
-                {totalItemCount}
-              </span>
-            )}
-          </button>
+            <span>Order</span>
+          </a>
 
           <button
             type="button"
@@ -189,21 +153,37 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="sm:hidden bg-[#12100F] border-b border-white/10 px-5 pt-3 pb-6 space-y-4 shadow-2xl animate-fadeIn">
           <nav className="flex flex-col space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm uppercase tracking-wider font-medium text-[#F3EEE5] hover:text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm uppercase tracking-wider font-medium text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors flex items-center justify-between"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-xs">↗</span>
+                </a>
+              ) : (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm uppercase tracking-wider font-medium text-[#F3EEE5] hover:text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="pt-2">
-            <Link
-              href="/menu"
+            <a
+              href={siteConfig.orderOnlineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-[#E7B847] text-[#100F0E] font-semibold text-xs tracking-wider uppercase py-3 rounded-xl shadow-md"
             >
@@ -216,7 +196,7 @@ export function Header() {
                 />
               </span>
               <span>Order Online</span>
-            </Link>
+            </a>
           </div>
         </div>
       )}

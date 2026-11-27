@@ -1,4 +1,4 @@
-import { siteConfig, DEMO_MENU_ITEMS } from "@/lib/config/site";
+import { siteConfig, MENU_ITEMS } from "@/lib/config/site";
 
 export function RestaurantStructuredData() {
   const schema = {
@@ -17,9 +17,10 @@ export function RestaurantStructuredData() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: siteConfig.location.fullAddress,
+      streetAddress: siteConfig.location.streetAddress,
       addressLocality: siteConfig.location.city,
       addressRegion: siteConfig.location.state,
+      postalCode: "02532",
       addressCountry: siteConfig.location.country,
     },
     geo: {
@@ -43,6 +44,22 @@ export function RestaurantStructuredData() {
       },
     ],
     menu: "https://dnbraziliancuisine.com/menu",
+    potentialAction: {
+      "@type": "OrderAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: siteConfig.orderOnlineUrl,
+        inLanguage: "en-US",
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      deliveryMethod: [
+        "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+        "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
+      ],
+    },
     acceptsReservations: "False",
     currenciesAccepted: "USD",
     paymentAccepted: "Credit Card, Cash, Apple Pay, Google Pay",
@@ -54,7 +71,7 @@ export function RestaurantStructuredData() {
           "@type": "MenuSection",
           name: "Plates",
           description: "Traditional Brazilian main courses and platters",
-          hasMenuItem: DEMO_MENU_ITEMS.filter((i) => i.category === "plates").map(
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "plates").map(
             (item) => ({
               "@type": "MenuItem",
               name: item.name,
@@ -71,24 +88,24 @@ export function RestaurantStructuredData() {
           "@type": "MenuSection",
           name: "Portions",
           description: "Savory appetizers and petiscos",
-          hasMenuItem: DEMO_MENU_ITEMS.filter(
-            (i) => i.category === "portions"
-          ).map((item) => ({
-            "@type": "MenuItem",
-            name: item.name,
-            description: item.description,
-            offers: {
-              "@type": "Offer",
-              price: item.price.toFixed(2),
-              priceCurrency: "USD",
-            },
-          })),
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "portions").map(
+            (item) => ({
+              "@type": "MenuItem",
+              name: item.name,
+              description: item.description,
+              offers: {
+                "@type": "Offer",
+                price: item.price.toFixed(2),
+                priceCurrency: "USD",
+              },
+            })
+          ),
         },
         {
           "@type": "MenuSection",
           name: "Sandwiches",
           description: "Hearty Brazilian street-style burgers and subs",
-          hasMenuItem: DEMO_MENU_ITEMS.filter(
+          hasMenuItem: MENU_ITEMS.filter(
             (i) => i.category === "sandwiches"
           ).map((item) => ({
             "@type": "MenuItem",
@@ -105,18 +122,18 @@ export function RestaurantStructuredData() {
           "@type": "MenuSection",
           name: "Desserts",
           description: "Irresistible Brazilian sweets and treats",
-          hasMenuItem: DEMO_MENU_ITEMS.filter(
-            (i) => i.category === "desserts"
-          ).map((item) => ({
-            "@type": "MenuItem",
-            name: item.name,
-            description: item.description,
-            offers: {
-              "@type": "Offer",
-              price: item.price.toFixed(2),
-              priceCurrency: "USD",
-            },
-          })),
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "desserts").map(
+            (item) => ({
+              "@type": "MenuItem",
+              name: item.name,
+              description: item.description,
+              offers: {
+                "@type": "Offer",
+                price: item.price.toFixed(2),
+                priceCurrency: "USD",
+              },
+            })
+          ),
         },
       ],
     },

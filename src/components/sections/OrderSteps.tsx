@@ -2,31 +2,32 @@
 
 import React from "react";
 import Image from "next/image";
+import { siteConfig } from "@/lib/config/site";
 
 export function OrderSteps() {
   const steps = [
     {
       number: "01",
       title: "Choose Your Dishes",
-      description: "Browse authentic plates, portions, and desserts.",
+      description: "Explore our authentic Brazilian menu online.",
       icon: "/assets/dn/07_icons/ink/icon-cloche-ink.webp",
     },
     {
       number: "02",
       title: "Customize Your Order",
-      description: "Select sides, meat temperature and additions.",
+      description: "Select meat temperature, sides and toppings online.",
       icon: "/assets/dn/07_icons/ink/icon-sliders-ink.webp",
     },
     {
       number: "03",
       title: "Pickup or Delivery",
-      description: "Choose convenient carryout or delivery via Wix.",
+      description: "Pick your preferred pickup time or delivery option.",
       icon: "/assets/dn/07_icons/ink/icon-delivery-truck-ink.webp",
     },
     {
       number: "04",
       title: "Check Out Securely",
-      description: "Pay fast and safely with Wix official checkout.",
+      description: "Pay fast and safely through our secure online checkout.",
       icon: "/assets/dn/07_icons/ink/icon-credit-card-ink.webp",
     },
   ];
@@ -49,17 +50,14 @@ export function OrderSteps() {
           </p>
         </div>
 
-        {/* Layout:
-            Mobile: Elegant vertical layout with large step numbers and subtle dividers.
-            Desktop: 4-column cards with connecting flow.
-        */}
+        {/* 4 Steps Row */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
           {steps.map((step, idx) => (
             <div
               key={step.number}
               className="relative flex items-start md:flex-col md:items-center md:text-center p-4 sm:p-5 md:p-6 rounded-xl md:rounded-2xl bg-white/80 border border-[#302016]/10 shadow-sm gap-4 md:gap-3"
             >
-              {/* Step Number: Clean typographic priority */}
+              {/* Step Number */}
               <div className="flex md:flex-col items-center gap-2 shrink-0">
                 <span className="font-serif text-2xl sm:text-3xl font-bold text-[#E7B847]">
                   {step.number}
@@ -101,6 +99,19 @@ export function OrderSteps() {
               )}
             </div>
           ))}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-12 text-center">
+          <a
+            href={siteConfig.orderOnlineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-xs sm:text-sm tracking-wider uppercase px-8 py-3.5 rounded-full shadow-md transition-all duration-200"
+          >
+            <span>Order Online</span>
+            <span className="text-sm">↗</span>
+          </a>
         </div>
       </div>
     </section>

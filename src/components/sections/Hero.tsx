@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/lib/config/site";
 
 export function Hero() {
   return (
@@ -20,10 +21,7 @@ export function Hero() {
           />
         </div>
 
-        {/* Tailored Overlays for High Legibility:
-            Mobile: Strong vertical gradient so texts are 100% readable above dark background.
-            Desktop: Side gradient keeping the right side picanha bright and clear.
-        */}
+        {/* Gradient Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#100F0E] via-[#100F0E]/85 to-[#100F0E]/50 md:hidden" />
         <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#100F0E] via-[#100F0E]/85 to-transparent md:w-[65%]" />
         <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#100F0E] via-transparent to-[#100F0E]/30" />
@@ -40,7 +38,7 @@ export function Hero() {
             </span>
           </div>
 
-          {/* Headline with fluid clamp sizing */}
+          {/* Headline */}
           <h1 className="font-serif text-[34px] sm:text-5xl lg:text-6xl text-[#FFFFFF] font-normal leading-[1.12] mb-4 md:mb-6">
             A Taste of Brazil, <br />
             Right Here in <br />
@@ -54,9 +52,11 @@ export function Hero() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-            {/* Primary Order Online CTA */}
-            <Link
-              href="/menu"
+            {/* Primary Order Online CTA -> Toast Online Ordering */}
+            <a
+              href={siteConfig.orderOnlineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-full shadow-md transition-all duration-200"
             >
               <div className="relative w-4 h-4 shrink-0">
@@ -68,7 +68,7 @@ export function Hero() {
                 />
               </div>
               <span>Order Online</span>
-            </Link>
+            </a>
 
             {/* Secondary Explore Menu CTA */}
             <Link
