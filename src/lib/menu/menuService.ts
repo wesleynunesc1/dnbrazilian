@@ -1,4 +1,6 @@
-import { MenuItem, MENU_ITEMS, MENU_CATEGORIES } from "@/lib/config/site";
+import { SELECTED_DISHES, MENU_CATEGORIES, SelectedDish } from "@/lib/config/site";
+
+export type MenuItem = SelectedDish;
 
 /**
  * Service to fetch categories
@@ -10,10 +12,12 @@ export async function getMenuCategories() {
 /**
  * Service to fetch menu items
  */
-export async function getMenuItems(category?: string): Promise<{ items: MenuItem[] }> {
-  let items = MENU_ITEMS;
+export async function getMenuItems(category?: string): Promise<{ items: SelectedDish[] }> {
+  let items = SELECTED_DISHES;
   if (category && category !== "all") {
-    items = items.filter((item) => item.category === category);
+    items = items.filter(
+      (item) => item.categoryName.toLowerCase().replace(/\s+/g, "-") === category
+    );
   }
   return { items };
 }
@@ -21,9 +25,8 @@ export async function getMenuItems(category?: string): Promise<{ items: MenuItem
 /**
  * Fetch favorite items for the homepage "Most Loved Dishes"
  */
-export async function getMostLovedDishes(): Promise<{ items: MenuItem[] }> {
-  const loved = MENU_ITEMS.filter((item) => item.isLoved);
+export async function getMostLovedDishes(): Promise<{ items: SelectedDish[] }> {
   return {
-    items: loved.length > 0 ? loved : MENU_ITEMS.slice(0, 3),
+    items: SELECTED_DISHES,
   };
 }

@@ -1,4 +1,4 @@
-import { siteConfig, MENU_ITEMS } from "@/lib/config/site";
+import { siteConfig, SELECTED_DISHES } from "@/lib/config/site";
 
 export function RestaurantStructuredData() {
   const schema = {
@@ -70,77 +70,19 @@ export function RestaurantStructuredData() {
     paymentAccepted: "Credit Card, Cash, Apple Pay, Google Pay",
     hasMenu: {
       "@type": "Menu",
-      name: "D&N Brazilian Cuisine Main Menu",
-      hasMenuSection: [
-        {
-          "@type": "MenuSection",
-          name: "Signature Plates",
-          description: "Traditional Brazilian main courses and platters",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "signature-plates").map(
-            (item) => ({
-              "@type": "MenuItem",
-              name: item.name,
-              description: item.description,
-              offers: {
-                "@type": "Offer",
-                price: item.price.toFixed(2),
-                priceCurrency: "USD",
-              },
-            })
-          ),
+      name: "D&N Brazilian Cuisine Signature Selection",
+      hasMenuItem: SELECTED_DISHES.map((dish) => ({
+        "@type": "MenuItem",
+        name: dish.name,
+        description: dish.description,
+        image: `https://dnbraziliancuisine.com${dish.image}`,
+        offers: {
+          "@type": "Offer",
+          price: dish.price.toFixed(2),
+          priceCurrency: "USD",
+          url: dish.toastUrl,
         },
-        {
-          "@type": "MenuSection",
-          name: "Sizzling Platters",
-          description: "Hearty mixed grill platters made to share",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "sizzling-platters").map(
-            (item) => ({
-              "@type": "MenuItem",
-              name: item.name,
-              description: item.description,
-              offers: {
-                "@type": "Offer",
-                price: item.price.toFixed(2),
-                priceCurrency: "USD",
-              },
-            })
-          ),
-        },
-        {
-          "@type": "MenuSection",
-          name: "Brazilian Burgers",
-          description: "Artisan Brazilian street-style burgers loaded with delicious toppings",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "burgers").map(
-            (item) => ({
-              "@type": "MenuItem",
-              name: item.name,
-              description: item.description,
-              offers: {
-                "@type": "Offer",
-                price: item.price.toFixed(2),
-                priceCurrency: "USD",
-              },
-            })
-          ),
-        },
-        {
-          "@type": "MenuSection",
-          name: "Desserts",
-          description: "Traditional Brazilian sweets, puddings and artisan treats",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "desserts").map(
-            (item) => ({
-              "@type": "MenuItem",
-              name: item.name,
-              description: item.description,
-              offers: {
-                "@type": "Offer",
-                price: item.price.toFixed(2),
-                priceCurrency: "USD",
-              },
-            })
-          ),
-        },
-      ],
+      })),
     },
   };
 
