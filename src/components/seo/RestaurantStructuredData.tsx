@@ -74,9 +74,9 @@ export function RestaurantStructuredData() {
       hasMenuSection: [
         {
           "@type": "MenuSection",
-          name: "Plates",
+          name: "Signature Plates",
           description: "Traditional Brazilian main courses and platters",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "plates").map(
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "signature-plates").map(
             (item) => ({
               "@type": "MenuItem",
               name: item.name,
@@ -91,9 +91,9 @@ export function RestaurantStructuredData() {
         },
         {
           "@type": "MenuSection",
-          name: "Portions",
-          description: "Savory appetizers and petiscos",
-          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "portions").map(
+          name: "Sizzling Platters",
+          description: "Hearty mixed grill platters made to share",
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "sizzling-platters").map(
             (item) => ({
               "@type": "MenuItem",
               name: item.name,
@@ -108,25 +108,25 @@ export function RestaurantStructuredData() {
         },
         {
           "@type": "MenuSection",
-          name: "Sandwiches",
-          description: "Hearty Brazilian street-style burgers and subs",
-          hasMenuItem: MENU_ITEMS.filter(
-            (i) => i.category === "sandwiches"
-          ).map((item) => ({
-            "@type": "MenuItem",
-            name: item.name,
-            description: item.description,
-            offers: {
-              "@type": "Offer",
-              price: item.price.toFixed(2),
-              priceCurrency: "USD",
-            },
-          })),
+          name: "Brazilian Burgers",
+          description: "Artisan Brazilian street-style burgers loaded with delicious toppings",
+          hasMenuItem: MENU_ITEMS.filter((i) => i.category === "burgers").map(
+            (item) => ({
+              "@type": "MenuItem",
+              name: item.name,
+              description: item.description,
+              offers: {
+                "@type": "Offer",
+                price: item.price.toFixed(2),
+                priceCurrency: "USD",
+              },
+            })
+          ),
         },
         {
           "@type": "MenuSection",
           name: "Desserts",
-          description: "Irresistible Brazilian sweets and treats",
+          description: "Traditional Brazilian sweets, puddings and artisan treats",
           hasMenuItem: MENU_ITEMS.filter((i) => i.category === "desserts").map(
             (item) => ({
               "@type": "MenuItem",
