@@ -41,7 +41,7 @@ export function MenuContent() {
         </h1>
 
         <p className="text-[#F3EEE5]/75 text-sm sm:text-base leading-relaxed">
-          Explore our hand-crafted top dishes prepared fresh to order. For our full kitchen offerings, modifiers and daily specials, tap the button below.
+          Explore our top 10 handcrafted Brazilian dishes. For our complete kitchen catalog, modifiers, daily soups and custom bowls, order directly on Toast.
         </p>
 
         {/* Highlighted "View Full Menu" Button */}
@@ -148,9 +148,16 @@ export function MenuContent() {
                     {dish.badge}
                   </span>
                 )}
-                <span className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm text-[#F3EEE5]/80 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
-                  {dish.categoryName}
-                </span>
+                <div className="absolute bottom-3 left-3 flex items-center gap-2">
+                  <span className="bg-black/70 backdrop-blur-sm text-[#F3EEE5]/80 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
+                    {dish.categoryName}
+                  </span>
+                  {dish.photoDisclaimer && (
+                    <span className="bg-black/60 backdrop-blur-sm text-[#F3EEE5]/60 text-[9px] px-1.5 py-0.5 rounded italic">
+                      {dish.photoDisclaimer}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Card Editorial Info */}
@@ -171,7 +178,7 @@ export function MenuContent() {
                       Price
                     </span>
                     <span className="font-serif text-xl sm:text-2xl font-bold text-white">
-                      ${dish.price.toFixed(2)}
+                      {dish.pricePrefix || ""}${dish.price.toFixed(2)}
                     </span>
                   </div>
 

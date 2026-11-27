@@ -12,7 +12,7 @@ export function MostLovedDishes({ items }: MostLovedDishesProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Use the 10 selected dishes (or provided items)
+  // Use the 10 selected dishes
   const dishes = items && items.length > 0 ? items : SELECTED_DISHES;
 
   const handleScroll = () => {
@@ -140,9 +140,16 @@ export function MostLovedDishes({ items }: MostLovedDishesProps) {
                       {dish.badge}
                     </span>
                   )}
-                  <span className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm text-[#F3EEE5]/80 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
-                    {dish.categoryName || "D&N Specialty"}
-                  </span>
+                  <div className="absolute bottom-3 left-3 flex items-center gap-2">
+                    <span className="bg-black/60 backdrop-blur-sm text-[#F3EEE5]/80 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
+                      {dish.categoryName || "D&N Specialty"}
+                    </span>
+                    {dish.photoDisclaimer && (
+                      <span className="bg-black/60 backdrop-blur-sm text-[#F3EEE5]/60 text-[9px] px-1.5 py-0.5 rounded italic">
+                        {dish.photoDisclaimer}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Card Editorial Info */}
@@ -166,7 +173,7 @@ export function MostLovedDishes({ items }: MostLovedDishesProps) {
                         Official Price
                       </span>
                       <span className="font-serif text-xl font-bold text-[#FFFFFF]">
-                        ${dish.price.toFixed(2)}
+                        {dish.pricePrefix || ""}${dish.price.toFixed(2)}
                       </span>
                     </div>
 

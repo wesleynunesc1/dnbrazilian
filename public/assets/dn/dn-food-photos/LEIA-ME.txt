@@ -1,0 +1,28 @@
+D&N BRAZILIAN CUISINE — FOTOGRAFIAS ILUSTRATIVAS PARA O WEBSITE
+
+10 fotografias geradas com IA, convertidas para WebP (qualidade 88).
+Nao sao fotos dos pratos preparados pela D&N. Obter aprovacao da proprietaria antes de publicar.
+
+COMO USAR NO ANTIGRAVITY
+1. Extraia a pasta `dn-food-photos` para `public/assets/dn/dn-food-photos/` no projeto Next.js.
+2. Atualize os caminhos das fotos dos pratos nos dados da vitrine.
+3. O restaurante e o Toast nao devem ser modificados.
+4. Preserve os preços e links oficiais do Toast, valide visualmente e rode lint/build/deploy.
+5. A foto de wings e uma composicao ilustrativa e pode nao corresponder ao numero exato de pecas.
+6. A foto do pastel mostra um recheio ilustrativo; o cliente escolhe o recheio no Toast.
+
+MAPEAMENTO DE ARQUIVOS
+- mixed-grill-platter.webp: Mixed Grill Platter (For 2 / For 3)
+- grilled-chicken-breast.webp: Grilled Chicken Breast
+- steak-sauteed-onions.webp: Steak with Sautéed Onions
+- beef-stew-cassava.webp: Beef Stew with Cassava
+- feijoada.webp: Feijoada
+- crispy-wings.webp: D&N Crispy Wings (image illustrative; verify count/serving)
+- x-supreme-burger.webp: D&N X-Supreme Burger
+- acai-bowl.webp: Açaí Bowls
+- brazilian-pastel.webp: Brazilian Pastel (filling illustrative)
+- brazilian-caramel-flan.webp: Brazilian Caramel Flan
+
+NOTA: Para os dois tamanhos de mixed grill e as duas porcoes de wings, pode reutilizar a
+foto como ilustracao apenas se ficar claro que o tamanho/quantidade real varia.
+Nao indique que a imagem representa uma porcao exata se nao corresponder.

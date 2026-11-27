@@ -67,10 +67,11 @@ export interface SelectedDish {
   image: string;
   badge?: string;
   toastUrl: string;
+  photoDisclaimer?: string;
 }
 
 // Exactly 10 curated signature dishes from the official Toast menu
-// Each paired with a real, high-resolution gastronomic photography WebP asset
+// Each paired with a dedicated, high-resolution illustrative gastronomic photography WebP asset
 export const SELECTED_DISHES: SelectedDish[] = [
   {
     id: "mixed-grill-platter",
@@ -79,8 +80,9 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "Generous sizzling combination of tender Brazilian-seasoned grilled meats, served with fluffy white rice, slow-cooked black beans, toasted farofa and fresh vinagrete.",
     price: 37.9,
-    image: "/assets/dn/04_most_loved_dishes/favorite-picanha-plate.webp",
+    image: "/assets/dn/dn-food-photos/mixed-grill-platter.webp",
     badge: "Chef's Special",
+    photoDisclaimer: "Illustrative presentation",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
@@ -91,7 +93,7 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "Succulent flame-seared top steak smothered in sweet caramelized golden onions, accompanied by traditional white rice, seasoned black beans, and crunchy farofa.",
     price: 19.9,
-    image: "/assets/dn/03_our_menu/menu-plates-picanha.webp",
+    image: "/assets/dn/dn-food-photos/steak-sauteed-onions.webp",
     badge: "Most Popular",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
@@ -103,8 +105,20 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "Juicy citrus and garlic marinated chicken breast, seared to golden perfection and paired with traditional Brazilian rice, seasoned beans and garden sides.",
     price: 19.9,
-    image: "/assets/dn/04_most_loved_dishes/favorite-chicken-parmigiana.webp",
+    image: "/assets/dn/dn-food-photos/grilled-chicken-breast.webp",
     badge: "Guest Favorite",
+    toastUrl:
+      "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
+  },
+  {
+    id: "beef-stew-cassava",
+    name: "Beef Stew with Cassava",
+    categoryName: "Brazilian Plates",
+    description:
+      "Slow-braised tender beef stew simmered with golden buttery cassava (mandioca), rich aromatic gravy and warm Brazilian spices.",
+    price: 19.9,
+    image: "/assets/dn/dn-food-photos/beef-stew-cassava.webp",
+    badge: "Traditional Comfort",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
@@ -115,7 +129,7 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "Brazil's national treasure: slow-simmered rich black bean stew with savory smoked meats, served with collard greens, white rice, farofa and fresh orange slices.",
     price: 19.9,
-    image: "/assets/dn/05_brazilian_story/brazilian-flag-feijoada-section.webp",
+    image: "/assets/dn/dn-food-photos/feijoada.webp",
     badge: "Heritage Dish",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
@@ -127,55 +141,48 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "The legendary Brazilian street burger: artisan beef patty, melted mozzarella, crispy smoked bacon, savory ham, fried egg, lettuce, tomato, sweet corn, and crisp potato sticks.",
     price: 19.9,
-    image: "/assets/dn/04_most_loved_dishes/favorite-brazilian-sandwich.webp",
+    image: "/assets/dn/dn-food-photos/x-supreme-burger.webp",
     badge: "House Specialty",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
   {
-    id: "brazilian-cheeseburger",
-    name: "Brazilian Cheeseburger (X-Salada)",
-    categoryName: "Brazilian Burgers",
-    description:
-      "Freshly grilled beef patty topped with melted cheese, crisp green lettuce, ripe tomatoes, sweet corn, and delicate potato sticks on a soft toasted brioche bun.",
-    price: 14.9,
-    image: "/assets/dn/03_our_menu/menu-sandwiches.webp",
-    toastUrl:
-      "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
-  },
-  {
-    id: "crispy-wings-6",
-    name: "D&N Crispy Wings (6 Pieces)",
+    id: "crispy-wings",
+    name: "D&N Crispy Wings",
     categoryName: "Crispy Wings",
     description:
-      "Golden-fried chicken wings seasoned with Brazilian garlic and herbs, fried to an irresistible crunch and served with house dipping sauce.",
+      "Golden-fried chicken wings seasoned with Brazilian garlic and herbs, fried to an irresistible crunch and served with dipping sauce. Available in 6 ($12.90) and 12 pieces ($19.90).",
     price: 12.9,
-    image: "/assets/dn/03_our_menu/menu-portions-frango.webp",
+    pricePrefix: "From ",
+    image: "/assets/dn/dn-food-photos/crispy-wings.webp",
     badge: "Crispy & Juicy",
+    photoDisclaimer: "Serving size illustrative",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
   {
-    id: "crispy-wings-12",
-    name: "D&N Crispy Wings (12 Pieces)",
-    categoryName: "Crispy Wings",
+    id: "brazilian-pastel",
+    name: "Artisan Brazilian Pastel",
+    categoryName: "Appetizers & Snacks",
     description:
-      "Dozen jumbo crispy wings tossed in savory seasoning or served with your choice of dipping sauces. Perfect for sharing with friends and family.",
-    price: 19.9,
-    image: "/assets/dn/03_our_menu/menu-portions-frango.webp",
-    badge: "Great for Sharing",
+      "Super crisp, flaky fried Brazilian pastry pocket generously filled with melted cheese, seasoned ground beef or shredded chicken. Select your filling on Toast.",
+    price: 8.9,
+    image: "/assets/dn/dn-food-photos/brazilian-pastel.webp",
+    badge: "Street Snack",
+    photoDisclaimer: "Filling illustrative",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
   {
-    id: "mixed-grill-platter-3",
-    name: "Mixed Grill Platter (For 3)",
-    categoryName: "Sizzling Platters",
+    id: "acai-bowl",
+    name: "Organic Açaí Bowl",
+    categoryName: "Açaí Bowls",
     description:
-      "Our grand family platter featuring generous cuts of seasoned grilled meats with triple portions of fluffy rice, black beans, farofa and house vinagrete.",
-    price: 54.9,
-    image: "/assets/dn/04_most_loved_dishes/favorite-picanha-plate.webp",
-    badge: "Family Feast",
+      "Authentic thick Amazonian açaí puree blended smooth and topped with fresh sliced banana, strawberries, crunchy granola and honey. Available in Small, Medium, and Large.",
+    price: 8.9,
+    pricePrefix: "From ",
+    image: "/assets/dn/dn-food-photos/acai-bowl.webp",
+    badge: "Fresh & Healthy",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
   },
@@ -186,7 +193,7 @@ export const SELECTED_DISHES: SelectedDish[] = [
     description:
       "Silky smooth condensed milk flan bathed in rich golden amber caramel syrup. The undisputed crown jewel of Brazilian desserts, crafted fresh daily.",
     price: 6.9,
-    image: "/assets/dn/03_our_menu/menu-desserts-pudim.webp",
+    image: "/assets/dn/dn-food-photos/brazilian-caramel-flan.webp",
     badge: "Must Try",
     toastUrl:
       "https://order.toasttab.com/online/d-n-brazilian-cuisine-340-main-street",
@@ -208,44 +215,51 @@ export const MENU_ITEMS = SELECTED_DISHES.map((dish) => ({
 export const MENU_CATEGORIES = [
   {
     id: "all",
-    name: "Featured 10",
-    tagline: "Our 10 signature dishes prepared fresh daily",
-    image: "/assets/dn/03_our_menu/menu-plates-picanha.webp",
+    name: "Signature 10",
+    tagline: "Our 10 curated dishes prepared fresh daily",
+    image: "/assets/dn/dn-food-photos/mixed-grill-platter.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-cloche-gold.webp",
   },
   {
     id: "sizzling-platters",
     name: "Sizzling Platters",
     tagline: "Hearty mixed grill platters made to share",
-    image: "/assets/dn/04_most_loved_dishes/favorite-picanha-plate.webp",
+    image: "/assets/dn/dn-food-photos/mixed-grill-platter.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-fork-spoon-gold.webp",
   },
   {
     id: "brazilian-plates",
     name: "Brazilian Plates",
     tagline: "Authentic comfort meals served with traditional sides",
-    image: "/assets/dn/03_our_menu/menu-plates-picanha.webp",
+    image: "/assets/dn/dn-food-photos/steak-sauteed-onions.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-cloche-gold.webp",
   },
   {
     id: "brazilian-burgers",
     name: "Brazilian Burgers",
     tagline: "Artisan burgers loaded Brazilian street-food style",
-    image: "/assets/dn/03_our_menu/menu-sandwiches.webp",
+    image: "/assets/dn/dn-food-photos/x-supreme-burger.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-sandwich-gold.webp",
   },
   {
     id: "crispy-wings",
     name: "Crispy Wings",
     tagline: "Golden crispy fried chicken wings",
-    image: "/assets/dn/03_our_menu/menu-portions-frango.webp",
+    image: "/assets/dn/dn-food-photos/crispy-wings.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-fire-gold.webp",
+  },
+  {
+    id: "appetizers",
+    name: "Pastel & Snacks",
+    tagline: "Flaky artisan Brazilian pastel and bites",
+    image: "/assets/dn/dn-food-photos/brazilian-pastel.webp",
+    iconGold: "/assets/dn/07_icons/gold/icon-fries-gold.webp",
   },
   {
     id: "desserts",
     name: "Desserts",
     tagline: "Silky traditional flan and sweets",
-    image: "/assets/dn/03_our_menu/menu-desserts-pudim.webp",
+    image: "/assets/dn/dn-food-photos/brazilian-caramel-flan.webp",
     iconGold: "/assets/dn/07_icons/gold/icon-cake-slice-gold.webp",
   },
 ];
