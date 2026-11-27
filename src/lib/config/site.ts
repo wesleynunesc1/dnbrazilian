@@ -44,12 +44,13 @@ export const siteConfig: RestaurantConfig = {
       "https://maps.google.com/?q=340+Main+Street,+Buzzards+Bay,+MA+02532",
   },
   contact: {
-    phone: undefined, // Configurable: provided when confirmed
+    phone: undefined,
     email: undefined,
   },
   hours: [
-    { days: "Tuesday – Sunday", time: "11:30 AM – 9:00 PM (Configurable)" },
-    { days: "Monday", time: "Closed (Configurable)" },
+    { days: "Monday", time: "Closed" },
+    { days: "Tuesday – Saturday", time: "10:00 AM – 8:00 PM" },
+    { days: "Sunday", time: "10:00 AM – 6:00 PM" },
   ],
   currency: "USD",
   currencySymbol: "$",
@@ -145,10 +146,10 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "brazilian-sandwich",
-    name: "Brazilian Sandwich",
+    name: "Brazilian Sandwich (X-Tudo)",
     description:
       "Classic Brazilian X-Tudo loaded with grilled beef patty, melted cheese, ham, egg, crispy potato sticks and house mayo.",
-    price: 15.5,
+    price: 19.9,
     image: "/assets/dn/04_most_loved_dishes/favorite-brazilian-sandwich.webp",
     category: "sandwiches",
     isLoved: true,
@@ -167,7 +168,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Pudim de Leite Condensado",
     description:
       "Silky traditional Brazilian flan with rich amber caramel syrup. Velvety and decadent.",
-    price: 7.5,
+    price: 6.9,
     image: "/assets/dn/03_our_menu/menu-desserts-pudim.webp",
     category: "desserts",
   },

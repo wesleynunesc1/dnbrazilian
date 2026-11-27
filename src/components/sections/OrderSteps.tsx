@@ -21,7 +21,7 @@ export function OrderSteps() {
     {
       number: "03",
       title: "Pickup or Delivery",
-      description: "Pick your preferred pickup time or delivery option.",
+      description: "Convenient carryout (ASAP) or delivery right to your door.",
       icon: "/assets/dn/07_icons/ink/icon-delivery-truck-ink.webp",
     },
     {
