@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RestaurantStructuredData } from "@/components/seo/RestaurantStructuredData";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -110,9 +111,11 @@ export default function RootLayout({
         <RestaurantStructuredData />
       </head>
       <body className="bg-[#100F0E] text-[#F3EEE5] min-h-screen flex flex-col selection:bg-[#E7B847] selection:text-[#100F0E]">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

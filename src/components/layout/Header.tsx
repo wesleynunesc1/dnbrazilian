@@ -4,20 +4,47 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { siteConfig } from "@/lib/config/site";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import {
+  SPRING_PILL,
+  buttonTapSquash,
+  mobileDrawerItemVariants,
+  mobileDrawerVariants,
+} from "@/lib/motion/presets";
 
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -37,17 +64,23 @@ export function Header() {
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="relative flex items-center">
-          <div className="relative w-[120px] h-[40px] sm:w-[145px] sm:h-[48px]">
-            <Image
-              src="/assets/dn/01_logo/dn-logo-transparent.webp"
-              alt="D&N Brazilian Cuisine"
-              fill
-              priority
-              className="object-contain object-left"
-            />
-          </div>
-        </Link>
+        <motion.div
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.18 }}
+        >
+          <Link href="/" className="relative flex items-center">
+            <div className="relative w-[120px] h-[40px] sm:w-[145px] sm:h-[48px]">
+              <Image
+                src="/assets/dn/01_logo/dn-logo-transparent.webp"
+                alt="D&N Brazilian Cuisine"
+                fill
+                priority
+                className="object-contain object-left"
+              />
+            </div>
+          </Link>
+        </motion.div>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 lg:gap-10">
@@ -67,9 +100,10 @@ export function Header() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 text-[#F3EEE5]/80 hover:text-[#E7B847]"
+                  className="group relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 text-[#F3EEE5]/80 hover:text-[#E7B847]"
                 >
                   {link.label}
+                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#E7B847]/80 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
                 </a>
               );
             }
@@ -78,13 +112,21 @@ export function Header() {
               <Link
                 key={link.label}
                 href={link.href}
-                className={`relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 ${
-                  isActive ? "text-[#E7B847]" : "text-[#F3EEE5]/80 hover:text-[#E7B847]"
+                className={`group relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 ${
+                  isActive
+                    ? "text-[#E7B847]"
+                    : "text-[#F3EEE5]/80 hover:text-[#E7B847]"
                 }`}
               >
                 {link.label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#E7B847]" />
+                {isActive ? (
+                  <motion.span
+                    layoutId="header-active-underline"
+                    transition={SPRING_PILL}
+                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#E7B847]"
+                  />
+                ) : (
+                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#E7B847]/80 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
                 )}
               </Link>
             );
@@ -93,101 +135,14 @@ export function Header() {
 
         {/* Desktop CTA */}
         <div className="hidden sm:flex items-center gap-4 lg:gap-5">
-          <a
-            href={siteConfig.orderOnlineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full shadow-md transition-all duration-200"
-          >
-            <span className="relative w-3.5 h-3.5">
-              <Image
-                src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
-                alt=""
-                fill
-                className="object-contain"
-              />
-            </span>
-            <span>Order Online</span>
-          </a>
-        </div>
-
-        {/* Mobile Actions */}
-        <div className="flex sm:hidden items-center gap-2">
-          <a
-            href={siteConfig.orderOnlineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-[#E7B847] active:bg-[#F3CE70] text-[#100F0E] font-semibold text-[11px] tracking-wider uppercase px-3 py-1.5 rounded-full"
-          >
-            <span>Order</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F3EEE5] active:bg-white/5 rounded-full"
-            aria-label="Toggle Menu"
-          >
-            <div className="relative w-5 h-5">
-              {mobileMenuOpen ? (
-                <Image
-                  src="/assets/dn/07_icons/white/icon-close-white.webp"
-                  alt="Close menu"
-                  fill
-                  className="object-contain"
-                />
-              ) : (
-                <Image
-                  src="/assets/dn/07_icons/white/icon-menu-white.webp"
-                  alt="Open menu"
-                  fill
-                  className="object-contain"
-                />
-              )}
-            </div>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="sm:hidden bg-[#12100F] border-b border-white/10 px-5 pt-3 pb-6 space-y-4 shadow-2xl animate-fadeIn">
-          <nav className="flex flex-col space-y-1">
-            {navLinks.map((link) =>
-              link.external ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm uppercase tracking-wider font-medium text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors flex items-center justify-between"
-                >
-                  <span>{link.label}</span>
-                  <span className="text-xs">↗</span>
-                </a>
-              ) : (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm uppercase tracking-wider font-medium text-[#F3EEE5] hover:text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-          </nav>
-
-          <div className="pt-2">
+          <MagneticButton strength={0.16} maxOffset={5}>
             <a
               href={siteConfig.orderOnlineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-[#E7B847] text-[#100F0E] font-semibold text-xs tracking-wider uppercase py-3 rounded-xl shadow-md"
+              className="btn-sheen inline-flex items-center justify-center gap-2 bg-[#E7B847] hover:bg-[#F3CE70] text-[#100F0E] font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full shadow-md transition-colors duration-200"
             >
-              <span className="relative w-3.5 h-3.5">
+              <span className="relative w-3.5 h-3.5 shrink-0">
                 <Image
                   src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
                   alt=""
@@ -197,9 +152,139 @@ export function Header() {
               </span>
               <span>Order Online</span>
             </a>
-          </div>
+          </MagneticButton>
         </div>
-      )}
+
+        {/* Mobile Actions */}
+        <div className="flex sm:hidden items-center gap-2">
+          <motion.a
+            whileTap={buttonTapSquash}
+            href={siteConfig.orderOnlineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#E7B847] active:bg-[#F3CE70] text-[#100F0E] font-semibold text-[11px] tracking-wider uppercase px-3 py-1.5 rounded-full"
+          >
+            <span>Order</span>
+          </motion.a>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F3EEE5] active:bg-white/5 rounded-full transition-colors"
+            aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileMenuOpen ? (
+                <motion.div
+                  key="close-icon"
+                  initial={{ opacity: 0, rotate: -45, scale: 0.85 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.85 }}
+                  transition={{ duration: 0.16 }}
+                  className="relative w-5 h-5"
+                >
+                  <Image
+                    src="/assets/dn/07_icons/white/icon-close-white.webp"
+                    alt="Close menu"
+                    fill
+                    className="object-contain"
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu-icon"
+                  initial={{ opacity: 0, rotate: 45, scale: 0.85 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -45, scale: 0.85 }}
+                  transition={{ duration: 0.16 }}
+                  className="relative w-5 h-5"
+                >
+                  <Image
+                    src="/assets/dn/07_icons/white/icon-menu-white.webp"
+                    alt="Open menu"
+                    fill
+                    className="object-contain"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
+      </div>
+
+      {/* Discreet scroll progress hairline */}
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E7B847]/75 origin-left transition-opacity duration-300 ${
+          isScrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      {/* Mobile Menu Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-drawer"
+            variants={mobileDrawerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            style={{ transformOrigin: "top center" }}
+            className="sm:hidden bg-[#12100F]/98 backdrop-blur-md border-b border-white/10 px-5 pt-3 pb-6 space-y-4 shadow-2xl"
+          >
+            <nav className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <motion.div key={link.label} variants={mobileDrawerItemVariants}>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-sm uppercase tracking-wider font-medium text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors flex items-center justify-between"
+                    >
+                      <span>{link.label}</span>
+                      <span className="text-xs">↗</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block text-sm uppercase tracking-wider font-medium text-[#F3EEE5] hover:text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </motion.div>
+              ))}
+            </nav>
+
+            <motion.div variants={mobileDrawerItemVariants} className="pt-2">
+              <motion.a
+                whileTap={buttonTapSquash}
+                href={siteConfig.orderOnlineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-[#E7B847] text-[#100F0E] font-semibold text-xs tracking-wider uppercase py-3 rounded-xl shadow-md"
+              >
+                <span className="relative w-3.5 h-3.5">
+                  <Image
+                    src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
+                    alt=""
+                    fill
+                    className="object-contain"
+                  />
+                </span>
+                <span>Order Online</span>
+              </motion.a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

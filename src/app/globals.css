@@ -38,6 +38,48 @@
   background: #e7b847;
 }
 
+/* Smooth scrolling when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Subtle satin sheen microinteraction for primary CTAs */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+.btn-sheen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle luxury image zoom utility */
+.img-luxury-zoom {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 /* Smooth motion respect */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -45,5 +87,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .btn-sheen::after {
+    display: none;
   }
 }

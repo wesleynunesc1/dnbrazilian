@@ -3,7 +3,13 @@
 import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/config/site";
+import {
+  VIEWPORT_EAGER,
+  fadeUpVariants,
+  staggerContainer,
+} from "@/lib/motion/presets";
 
 const emptySubscribe = () => () => {};
 
@@ -17,9 +23,15 @@ export function Footer() {
   return (
     <footer className="bg-[#0D0C0B] border-t border-white/[0.08] text-[#F3EEE5] pt-12 md:pt-16 pb-10">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 pb-10 border-b border-white/[0.06]">
+        <motion.div
+          variants={staggerContainer(0.08, 0.04)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_EAGER}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 pb-10 border-b border-white/[0.06]"
+        >
           {/* Col 1: Brand & Bio */}
-          <div className="space-y-3">
+          <motion.div variants={fadeUpVariants} className="space-y-3">
             <Link href="/" className="inline-block relative w-[130px] h-[44px]">
               <Image
                 src="/assets/dn/01_logo/dn-logo-transparent.webp"
@@ -31,21 +43,27 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-[#F3EEE5]/65 leading-relaxed font-light max-w-sm">
               Celebrating authentic Brazilian flavors and warm hospitality right in Buzzards Bay, Massachusetts. Fresh ingredients, grilled specialties, and cherished culinary traditions.
             </p>
-          </div>
+          </motion.div>
 
           {/* Col 2: Navigation Links */}
-          <div className="space-y-3">
+          <motion.div variants={fadeUpVariants} className="space-y-3">
             <h3 className="font-serif text-[17px] text-[#E7B847] tracking-wide">
               Quick Links
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-[#F3EEE5]/75">
               <li>
-                <Link href="/" className="hover:text-[#E7B847] transition-colors">
+                <Link
+                  href="/"
+                  className="inline-block hover:text-[#E7B847] hover:translate-x-1 transition-all duration-200"
+                >
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/menu" className="hover:text-[#E7B847] transition-colors">
+                <Link
+                  href="/menu"
+                  className="inline-block hover:text-[#E7B847] hover:translate-x-1 transition-all duration-200"
+                >
                   Full Menu
                 </Link>
               </li>
@@ -54,27 +72,35 @@ export function Footer() {
                   href={siteConfig.orderOnlineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E7B847] transition-colors inline-flex items-center gap-1 text-[#E7B847]"
+                  className="group hover:text-[#F3CE70] hover:translate-x-1 transition-all duration-200 inline-flex items-center gap-1 text-[#E7B847]"
                 >
                   <span>Order Online</span>
-                  <span className="text-xs">↗</span>
+                  <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
                 </a>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-[#E7B847] transition-colors">
+                <Link
+                  href="/#about"
+                  className="inline-block hover:text-[#E7B847] hover:translate-x-1 transition-all duration-200"
+                >
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link href="/#visit" className="hover:text-[#E7B847] transition-colors">
+                <Link
+                  href="/#visit"
+                  className="inline-block hover:text-[#E7B847] hover:translate-x-1 transition-all duration-200"
+                >
                   Visit Us & Hours
                 </Link>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Col 3: Hours & Service */}
-          <div className="space-y-3">
+          <motion.div variants={fadeUpVariants} className="space-y-3">
             <h3 className="font-serif text-[17px] text-[#E7B847] tracking-wide">
               Hours of Operation
             </h3>
@@ -86,10 +112,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Col 4: Location & Contact */}
-          <div className="space-y-3">
+          <motion.div variants={fadeUpVariants} className="space-y-3">
             <h3 className="font-serif text-[17px] text-[#E7B847] tracking-wide">
               Location & Contact
             </h3>
@@ -122,7 +148,10 @@ export function Footer() {
 
               {/* Minimalist social icons */}
               <div className="flex items-center gap-2.5 pt-1">
-                <a
+                <motion.a
+                  whileHover={{ y: -2, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.16 }}
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -137,8 +166,11 @@ export function Footer() {
                       className="object-contain"
                     />
                   </div>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.16 }}
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -153,8 +185,11 @@ export function Footer() {
                       className="object-contain"
                     />
                   </div>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ duration: 0.16 }}
                   href="https://tiktok.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -169,21 +204,27 @@ export function Footer() {
                       className="object-contain"
                     />
                   </div>
-                </a>
+                </motion.a>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#F3EEE5]/45 gap-3">
+        <motion.div
+          variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_EAGER}
+          className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#F3EEE5]/45 gap-3"
+        >
           <p>© {currentYear} D&N Brazilian Cuisine. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span>Buzzards Bay, MA</span>
             <span>•</span>
             <span className="text-[#E7B847]/70">Authentic Flavors</span>
           </div>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

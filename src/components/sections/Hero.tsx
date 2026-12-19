@@ -1,30 +1,96 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { siteConfig } from "@/lib/config/site";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { useDesktopMotion } from "@/components/motion/useDesktopMotion";
+import {
+  EASE_CLIP,
+  EASE_LUXURY,
+  goldRuleVariants,
+} from "@/lib/motion/presets";
+
+const heroLineVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.72,
+      delay,
+      ease: EASE_LUXURY,
+    },
+  }),
+};
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const isDesktopMotion = useDesktopMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const parallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+
   return (
-    <section className="relative min-h-[580px] sm:min-h-[640px] md:min-h-[720px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#100F0E]">
-      {/* Background Image Container */}
-      <div className="absolute inset-0 z-0">
-        <div className="relative w-full h-full">
-          <Image
-            src="/assets/dn/02_hero/hero-picanha-desktop-1920x760.webp"
-            alt="Authentic Brazilian Picanha"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[78%_center] sm:object-right md:object-center"
+    <section
+      ref={sectionRef}
+      className="relative min-h-[580px] sm:min-h-[640px] md:min-h-[720px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#100F0E]"
+    >
+      {/* Background Image Container — LCP-safe: always starts at opacity: 1 */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          style={
+            isDesktopMotion
+              ? { y: parallaxY, scale: parallaxScale }
+              : undefined
+          }
+          className="relative w-full h-full will-change-transform"
+        >
+          <motion.div
+            initial={prefersReduced ? false : { scale: 1.07 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.35, ease: EASE_CLIP }}
+            className="relative w-full h-full will-change-transform"
+          >
+            <Image
+              src="/assets/dn/02_hero/hero-picanha-desktop-1920x760.webp"
+              alt="Authentic Brazilian Picanha"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[78%_center] sm:object-right md:object-center"
+            />
+          </motion.div>
+        </motion.div>
+
+        {/* Subtle unveiling sheen (does not hide LCP image) */}
+        {!prefersReduced && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0.35 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.9, ease: EASE_CLIP }}
+            className="pointer-events-none absolute inset-0 bg-[#100F0E]"
           />
-        </div>
+        )}
 
         {/* Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#100F0E] via-[#100F0E]/85 to-[#100F0E]/50 md:hidden" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#100F0E] via-[#100F0E]/85 to-transparent md:w-[65%]" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#100F0E] via-transparent to-[#100F0E]/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E] via-[#100F0E]/85 to-[#100F0E]/50 md:hidden" />
+        <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-r from-[#100F0E] via-[#100F0E]/85 to-transparent md:w-[65%]" />
+        <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-t from-[#100F0E] via-transparent to-[#100F0E]/30" />
       </div>
 
       {/* Content Container */}
@@ -32,60 +98,111 @@ export function Hero() {
         <div className="max-w-lg lg:max-w-2xl">
           {/* Eyebrow */}
           <div className="flex items-center gap-2 mb-3 md:mb-4">
-            <span className="h-[1px] w-6 bg-[#E7B847]" />
-            <span className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#E7B847] uppercase">
+            <motion.span
+              variants={goldRuleVariants}
+              initial={prefersReduced ? "visible" : "hidden"}
+              animate="visible"
+              transition={{ delay: 0.05, duration: 0.65, ease: EASE_CLIP }}
+              className="h-[1px] w-6 bg-[#E7B847] origin-left"
+            />
+            <motion.span
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: EASE_LUXURY }}
+              className="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-[#E7B847] uppercase"
+            >
               AUTHENTIC BRAZILIAN FLAVORS
-            </span>
+            </motion.span>
           </div>
 
-          {/* Headline */}
+          {/* Headline — sequential line stagger */}
           <h1 className="font-serif text-[34px] sm:text-5xl lg:text-6xl text-[#FFFFFF] font-normal leading-[1.12] mb-4 md:mb-6">
-            A Taste of Brazil, <br />
-            Right Here in <br />
-            <span className="text-[#E7B847] italic font-serif">Buzzards Bay.</span>
+            <motion.span
+              custom={0.14}
+              variants={heroLineVariants}
+              initial={prefersReduced ? "visible" : "hidden"}
+              animate="visible"
+              className="inline-block will-change-transform"
+            >
+              A Taste of Brazil,
+            </motion.span>{" "}
+            <br />
+            <motion.span
+              custom={0.22}
+              variants={heroLineVariants}
+              initial={prefersReduced ? "visible" : "hidden"}
+              animate="visible"
+              className="inline-block will-change-transform"
+            >
+              Right Here in
+            </motion.span>{" "}
+            <br />
+            <motion.span
+              custom={0.3}
+              variants={heroLineVariants}
+              initial={prefersReduced ? "visible" : "hidden"}
+              animate="visible"
+              className="inline-block text-[#E7B847] italic font-serif will-change-transform"
+            >
+              Buzzards Bay.
+            </motion.span>
           </h1>
 
           {/* Description */}
-          <p className="text-[14px] sm:text-base md:text-lg text-[#F3EEE5]/85 font-light leading-relaxed mb-6 md:mb-8 max-w-md">
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.68, delay: 0.38, ease: EASE_LUXURY }}
+            className="text-[14px] sm:text-base md:text-lg text-[#F3EEE5]/85 font-light leading-relaxed mb-6 md:mb-8 max-w-md"
+          >
             Flavorful dishes, fresh ingredients and the warm hospitality of Brazilian cuisine.
-          </p>
+          </motion.p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.46, ease: EASE_LUXURY }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4"
+          >
             {/* Primary Order Online CTA -> Toast Online Ordering */}
-            <a
-              href={siteConfig.orderOnlineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#E7B847] hover:bg-[#F3CE70] active:scale-[0.99] text-[#100F0E] font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-full shadow-md transition-all duration-200"
-            >
-              <div className="relative w-4 h-4 shrink-0">
-                <Image
-                  src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
-                  alt=""
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <span>Order Online</span>
-            </a>
+            <MagneticButton className="w-full sm:w-auto">
+              <a
+                href={siteConfig.orderOnlineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#E7B847] hover:bg-[#F3CE70] text-[#100F0E] font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-full shadow-md hover:shadow-[0_10px_28px_rgba(231,184,71,0.25)] transition-all duration-200"
+              >
+                <div className="relative w-4 h-4 shrink-0">
+                  <Image
+                    src="/assets/dn/07_icons/ink/icon-fork-spoon-ink.webp"
+                    alt=""
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <span>Order Online</span>
+              </a>
+            </MagneticButton>
 
             {/* Secondary Explore Menu CTA */}
-            <Link
-              href="/menu"
-              className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#E7B847] hover:bg-white/5 text-[#F3EEE5] hover:text-[#E7B847] font-medium text-xs sm:text-sm tracking-wider uppercase px-6 py-3.5 sm:py-4 rounded-xl sm:rounded-full transition-all duration-200"
-            >
-              <span>Explore Menu</span>
-              <div className="relative w-3.5 h-3.5 shrink-0">
-                <Image
-                  src="/assets/dn/07_icons/white/icon-arrow-right-white.webp"
-                  alt=""
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            </Link>
-          </div>
+            <MagneticButton className="w-full sm:w-auto">
+              <Link
+                href="/menu"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:border-[#E7B847] hover:bg-white/5 text-[#F3EEE5] hover:text-[#E7B847] font-medium text-xs sm:text-sm tracking-wider uppercase px-6 py-3.5 sm:py-4 rounded-xl sm:rounded-full transition-all duration-200"
+              >
+                <span>Explore Menu</span>
+                <div className="relative w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1">
+                  <Image
+                    src="/assets/dn/07_icons/white/icon-arrow-right-white.webp"
+                    alt=""
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              </Link>
+            </MagneticButton>
+          </motion.div>
         </div>
       </div>
     </section>
