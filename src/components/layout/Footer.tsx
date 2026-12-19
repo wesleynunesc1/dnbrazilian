@@ -4,7 +4,7 @@ import React, { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/config/site";
+import { siteConfig, getTelHref } from "@/lib/config/site";
 import {
   VIEWPORT_EAGER,
   fadeUpVariants,
@@ -129,7 +129,14 @@ export function Footer() {
                     className="object-contain"
                   />
                 </div>
-                <span>{siteConfig.location.fullAddress}</span>
+                <a
+                  href={siteConfig.location.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#E7B847] transition-colors"
+                >
+                  {siteConfig.location.fullAddress}
+                </a>
               </div>
 
               {siteConfig.contact.phone && (
@@ -142,70 +149,85 @@ export function Footer() {
                       className="object-contain"
                     />
                   </div>
-                  <span>{siteConfig.contact.phone}</span>
+                  <a
+                    href={getTelHref(siteConfig.contact.phone)}
+                    className="hover:text-[#E7B847] transition-colors"
+                  >
+                    {siteConfig.contact.phone}
+                  </a>
                 </div>
               )}
 
-              {/* Minimalist social icons */}
-              <div className="flex items-center gap-2.5 pt-1">
-                <motion.a
-                  whileHover={{ y: -2, scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.16 }}
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
-                  aria-label="Instagram"
-                >
-                  <div className="relative w-3.5 h-3.5 opacity-80">
-                    <Image
-                      src="/assets/dn/07_icons/white/icon-instagram-white.webp"
-                      alt="Instagram"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -2, scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.16 }}
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
-                  aria-label="Facebook"
-                >
-                  <div className="relative w-3.5 h-3.5 opacity-80">
-                    <Image
-                      src="/assets/dn/07_icons/white/icon-facebook-white.webp"
-                      alt="Facebook"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </motion.a>
-                <motion.a
-                  whileHover={{ y: -2, scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.16 }}
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
-                  aria-label="TikTok"
-                >
-                  <div className="relative w-3.5 h-3.5 opacity-80">
-                    <Image
-                      src="/assets/dn/07_icons/white/icon-tiktok-white.webp"
-                      alt="TikTok"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                </motion.a>
-              </div>
+              {/* Minimalist social icons — rendered only when configured */}
+              {(siteConfig.socials?.instagram ||
+                siteConfig.socials?.facebook ||
+                siteConfig.socials?.tiktok) && (
+                <div className="flex items-center gap-2.5 pt-1">
+                  {siteConfig.socials?.instagram && (
+                    <motion.a
+                      whileHover={{ y: -2, scale: 1.06 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ duration: 0.16 }}
+                      href={siteConfig.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
+                      aria-label="Instagram"
+                    >
+                      <div className="relative w-3.5 h-3.5 opacity-80">
+                        <Image
+                          src="/assets/dn/07_icons/white/icon-instagram-white.webp"
+                          alt="Instagram"
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
+                    </motion.a>
+                  )}
+                  {siteConfig.socials?.facebook && (
+                    <motion.a
+                      whileHover={{ y: -2, scale: 1.06 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ duration: 0.16 }}
+                      href={siteConfig.socials.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
+                      aria-label="Facebook"
+                    >
+                      <div className="relative w-3.5 h-3.5 opacity-80">
+                        <Image
+                          src="/assets/dn/07_icons/white/icon-facebook-white.webp"
+                          alt="Facebook"
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
+                    </motion.a>
+                  )}
+                  {siteConfig.socials?.tiktok && (
+                    <motion.a
+                      whileHover={{ y: -2, scale: 1.06 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ duration: 0.16 }}
+                      href={siteConfig.socials.tiktok}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:border-[#E7B847] transition-colors"
+                      aria-label="TikTok"
+                    >
+                      <div className="relative w-3.5 h-3.5 opacity-80">
+                        <Image
+                          src="/assets/dn/07_icons/white/icon-tiktok-white.webp"
+                          alt="TikTok"
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
+                    </motion.a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
         </motion.div>

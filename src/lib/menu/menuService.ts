@@ -1,4 +1,9 @@
-import { SELECTED_DISHES, MENU_CATEGORIES, SelectedDish } from "@/lib/config/site";
+import {
+  SELECTED_DISHES,
+  MENU_CATEGORIES,
+  SelectedDish,
+  resolveCategoryNameFromSlug,
+} from "@/lib/config/site";
 
 export type MenuItem = SelectedDish;
 
@@ -13,12 +18,11 @@ export async function getMenuCategories() {
  * Service to fetch menu items
  */
 export async function getMenuItems(category?: string): Promise<{ items: SelectedDish[] }> {
-  let items = SELECTED_DISHES;
-  if (category && category !== "all") {
-    items = items.filter(
-      (item) => item.categoryName.toLowerCase().replace(/\s+/g, "-") === category
-    );
-  }
+  const resolvedName = resolveCategoryNameFromSlug(category);
+  const items =
+    resolvedName === "all"
+      ? SELECTED_DISHES
+      : SELECTED_DISHES.filter((item) => item.categoryName === resolvedName);
   return { items };
 }
 

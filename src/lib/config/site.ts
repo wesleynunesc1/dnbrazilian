@@ -256,6 +256,13 @@ export const MENU_CATEGORIES = [
     iconGold: "/assets/dn/07_icons/gold/icon-fries-gold.webp",
   },
   {
+    id: "acai-bowls",
+    name: "Açaí Bowls",
+    tagline: "Organic Amazonian açaí with fresh fruit toppings",
+    image: "/assets/dn/dn-food-photos/acai-bowl.webp",
+    iconGold: "/assets/dn/07_icons/gold/icon-heart-gold.webp",
+  },
+  {
     id: "desserts",
     name: "Desserts",
     tagline: "Silky traditional flan and sweets",
@@ -263,3 +270,57 @@ export const MENU_CATEGORIES = [
     iconGold: "/assets/dn/07_icons/gold/icon-cake-slice-gold.webp",
   },
 ];
+
+const CATEGORY_SLUG_TO_NAME: Record<string, string> = {
+  all: "all",
+  "sizzling-platters": "Sizzling Platters",
+  "brazilian-plates": "Brazilian Plates",
+  "brazilian-burgers": "Brazilian Burgers",
+  "crispy-wings": "Crispy Wings",
+  appetizers: "Appetizers & Snacks",
+  "appetizers-and-snacks": "Appetizers & Snacks",
+  "appetizers-&-snacks": "Appetizers & Snacks",
+  "acai-bowls": "Açaí Bowls",
+  "açaí-bowls": "Açaí Bowls",
+  desserts: "Desserts",
+};
+
+const CATEGORY_NAME_TO_SLUG: Record<string, string> = {
+  all: "all",
+  "Sizzling Platters": "sizzling-platters",
+  "Brazilian Plates": "brazilian-plates",
+  "Brazilian Burgers": "brazilian-burgers",
+  "Crispy Wings": "crispy-wings",
+  "Appetizers & Snacks": "appetizers",
+  "Açaí Bowls": "acai-bowls",
+  Desserts: "desserts",
+};
+
+/**
+ * Resolve a URL category slug (e.g. "appetizers", "acai-bowls") to the exact
+ * categoryName used in SELECTED_DISHES. Defaults to "all" when unknown or empty.
+ */
+export function resolveCategoryNameFromSlug(slug: string | null | undefined): string {
+  if (!slug) return "all";
+  const normalized = decodeURIComponent(slug).trim().toLowerCase();
+  return CATEGORY_SLUG_TO_NAME[normalized] ?? "all";
+}
+
+/**
+ * Convert a dish categoryName to its canonical URL slug.
+ */
+export function getCategorySlug(categoryName: string): string {
+  return (
+    CATEGORY_NAME_TO_SLUG[categoryName] ??
+    categoryName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+  );
+}
+
+/**
+ * Convert a US display phone number like "(774) 557-2058" into a clean tel: href.
+ */
+export function getTelHref(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `tel:+1${digits}`;
+  return `tel:+${digits}`;
+}

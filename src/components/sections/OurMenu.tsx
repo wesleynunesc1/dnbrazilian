@@ -144,6 +144,25 @@ export function OurMenu() {
             ))}
           </motion.div>
         </div>
+
+        {/* Mobile & Tablet View Full Menu CTA */}
+        <motion.div
+          variants={fadeUpVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="mt-8 flex justify-center lg:hidden"
+        >
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 border border-[#E7B847]/40 hover:border-[#E7B847] bg-[#E7B847]/10 hover:bg-[#E7B847] text-[#E7B847] hover:text-[#100F0E] text-xs uppercase tracking-wider font-semibold px-6 py-3 rounded-full transition-all duration-200 group"
+          >
+            <span>View Full Menu</span>
+            <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5">
+              →
+            </span>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

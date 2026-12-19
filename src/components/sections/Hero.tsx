@@ -41,16 +41,16 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const parallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const parallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[580px] sm:min-h-[640px] md:min-h-[720px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#100F0E]"
+      className="relative min-h-[540px] sm:min-h-[560px] md:min-h-[540px] lg:min-h-[560px] xl:min-h-[580px] flex items-center justify-center overflow-hidden bg-[#100F0E]"
     >
       {/* Background Image Container — LCP-safe: always starts at opacity: 1 */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute inset-0 md:inset-y-0 md:right-0 md:left-auto md:w-[64%] lg:w-[62%] xl:w-[60%] z-0 overflow-hidden">
         <motion.div
           style={
             isDesktopMotion
@@ -60,9 +60,9 @@ export function Hero() {
           className="relative w-full h-full will-change-transform"
         >
           <motion.div
-            initial={prefersReduced ? false : { scale: 1.07 }}
+            initial={prefersReduced ? false : { scale: 1.05 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 1.35, ease: EASE_CLIP }}
+            transition={{ duration: 1.2, ease: EASE_CLIP }}
             className="relative w-full h-full will-change-transform"
           >
             <Image
@@ -70,8 +70,9 @@ export function Hero() {
               alt="Authentic Brazilian Picanha"
               fill
               priority
-              sizes="100vw"
-              className="object-cover object-[78%_center] sm:object-right md:object-center"
+              quality={90}
+              sizes="(max-width: 767px) 100vw, 64vw"
+              className="object-cover object-[76%_center] sm:object-[72%_center] md:object-[64%_55%] lg:object-[60%_55%]"
             />
           </motion.div>
         </motion.div>
@@ -80,21 +81,24 @@ export function Hero() {
         {!prefersReduced && (
           <motion.div
             aria-hidden="true"
-            initial={{ opacity: 0.35 }}
+            initial={{ opacity: 0.3 }}
             animate={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: EASE_CLIP }}
+            transition={{ duration: 0.85, ease: EASE_CLIP }}
             className="pointer-events-none absolute inset-0 bg-[#100F0E]"
           />
         )}
 
-        {/* Gradient Overlays */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E] via-[#100F0E]/85 to-[#100F0E]/50 md:hidden" />
-        <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-r from-[#100F0E] via-[#100F0E]/85 to-transparent md:w-[65%]" />
-        <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-t from-[#100F0E] via-transparent to-[#100F0E]/30" />
+        {/* Mobile Gradient Overlay */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E] via-[#100F0E]/82 to-[#100F0E]/45 md:hidden" />
+
+        {/* Desktop Feather Overlays: left seam blend, top navbar clarity, bottom transition */}
+        <div className="pointer-events-none hidden md:block absolute inset-0 bg-gradient-to-r from-[#100F0E] via-[#100F0E]/70 via-35% to-transparent" />
+        <div className="pointer-events-none hidden md:block absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#100F0E]/85 via-[#100F0E]/15 to-transparent" />
+        <div className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#100F0E] via-transparent to-transparent" />
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-16 md:py-36">
+      <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-6 lg:px-8 pt-28 pb-14 md:pt-32 md:pb-16 lg:pt-36 lg:pb-20">
         <div className="max-w-lg lg:max-w-2xl">
           {/* Eyebrow */}
           <div className="flex items-center gap-2 mb-3 md:mb-4">

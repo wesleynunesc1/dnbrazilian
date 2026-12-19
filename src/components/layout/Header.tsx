@@ -16,8 +16,19 @@ import {
 
 export function Header() {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  // Close mobile drawer when route changes (React-recommended render-time sync)
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileMenuOpen(false);
+    if (pathname !== "/") {
+      setActiveSection("");
+    }
+  }
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -29,11 +40,43 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
+
+      if (pathname !== "/") return;
+
+      const visitEl = document.getElementById("visit");
+      const aboutEl = document.getElementById("about");
+      const probeY = window.scrollY + 180;
+
+      if (visitEl && probeY >= visitEl.offsetTop) {
+        setActiveSection("contact");
+      } else if (aboutEl && probeY >= aboutEl.offsetTop) {
+        setActiveSection("about");
+      } else {
+        setActiveSection("");
+      }
     };
+
+    const handleHashChange = () => {
+      if (pathname !== "/") return;
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "visit" || hash === "contact") {
+        setActiveSection("contact");
+      } else if (hash === "about") {
+        setActiveSection("about");
+      } else {
+        setActiveSection("");
+      }
+    };
+
     handleScroll();
+    handleHashChange();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -47,12 +90,33 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Menu", href: "/menu" },
-    { label: "Order Online", href: siteConfig.orderOnlineUrl, external: true },
-    { label: "About Us", href: "/#about" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Home", href: "/", key: "home" },
+    { label: "Menu", href: "/menu", key: "menu" },
+    { label: "Order Online", href: siteConfig.orderOnlineUrl, external: true, key: "order" },
+    { label: "About Us", href: "/#about", key: "about" },
+    { label: "Contact", href: "/#contact", key: "contact" },
   ];
+
+  const isLinkActive = (link: (typeof navLinks)[number]) => {
+    if (link.external) return false;
+    if (link.key === "menu") return pathname.startsWith("/menu");
+    if (pathname === "/") {
+      if (link.key === "about") return activeSection === "about";
+      if (link.key === "contact") return activeSection === "contact";
+      if (link.key === "home") return activeSection === "";
+    }
+    return false;
+  };
+
+  const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
+    if (pathname === "/") {
+      event.preventDefault();
+      window.history.replaceState(null, "", "/");
+      setActiveSection("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <header
@@ -69,7 +133,7 @@ export function Header() {
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.18 }}
         >
-          <Link href="/" className="relative flex items-center">
+          <Link href="/" onClick={handleHomeClick} className="relative flex items-center">
             <div className="relative w-[120px] h-[40px] sm:w-[145px] sm:h-[48px]">
               <Image
                 src="/assets/dn/01_logo/dn-logo-transparent.webp"
@@ -83,15 +147,9 @@ export function Header() {
         </motion.div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 lg:gap-10">
           {navLinks.map((link) => {
-            const isActive =
-              !link.external &&
-              (link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href) &&
-                  link.href !== "/#about" &&
-                  link.href !== "/#contact");
+            const isActive = isLinkActive(link);
 
             if (link.external) {
               return (
@@ -112,6 +170,8 @@ export function Header() {
               <Link
                 key={link.label}
                 href={link.href}
+                onClick={link.key === "home" ? handleHomeClick : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className={`group relative text-xs uppercase tracking-[0.15em] font-medium transition-colors duration-200 py-1 ${
                   isActive
                     ? "text-[#E7B847]"
@@ -134,7 +194,7 @@ export function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden sm:flex items-center gap-4 lg:gap-5">
+        <div className="hidden md:flex items-center gap-4 lg:gap-5">
           <MagneticButton strength={0.16} maxOffset={5}>
             <a
               href={siteConfig.orderOnlineUrl}
@@ -155,14 +215,14 @@ export function Header() {
           </MagneticButton>
         </div>
 
-        {/* Mobile Actions */}
-        <div className="flex sm:hidden items-center gap-2">
+        {/* Mobile & Tablet Actions (up to 767px) */}
+        <div className="flex md:hidden items-center gap-2">
           <motion.a
             whileTap={buttonTapSquash}
             href={siteConfig.orderOnlineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-[#E7B847] active:bg-[#F3CE70] text-[#100F0E] font-semibold text-[11px] tracking-wider uppercase px-3 py-1.5 rounded-full"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#E7B847] active:bg-[#F3CE70] text-[#100F0E] font-semibold text-[11px] tracking-wider uppercase px-3.5 py-2 rounded-full"
           >
             <span>Order</span>
           </motion.a>
@@ -223,7 +283,7 @@ export function Header() {
         }`}
       />
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile & Tablet Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -233,33 +293,45 @@ export function Header() {
             animate="visible"
             exit="hidden"
             style={{ transformOrigin: "top center" }}
-            className="sm:hidden bg-[#12100F]/98 backdrop-blur-md border-b border-white/10 px-5 pt-3 pb-6 space-y-4 shadow-2xl"
+            className="md:hidden bg-[#12100F]/98 backdrop-blur-md border-b border-white/10 px-5 pt-3 pb-6 space-y-4 shadow-2xl"
           >
-            <nav className="flex flex-col space-y-1">
-              {navLinks.map((link) => (
-                <motion.div key={link.label} variants={mobileDrawerItemVariants}>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm uppercase tracking-wider font-medium text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors flex items-center justify-between"
-                    >
-                      <span>{link.label}</span>
-                      <span className="text-xs">↗</span>
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-sm uppercase tracking-wider font-medium text-[#F3EEE5] hover:text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </motion.div>
-              ))}
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+              {navLinks.map((link) => {
+                const isActive = isLinkActive(link);
+                return (
+                  <motion.div key={link.label} variants={mobileDrawerItemVariants}>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="text-sm uppercase tracking-wider font-medium text-[#E7B847] py-2.5 border-b border-white/[0.04] transition-colors flex items-center justify-between"
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-xs">↗</span>
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        onClick={
+                          link.key === "home"
+                            ? handleHomeClick
+                            : () => setMobileMenuOpen(false)
+                        }
+                        aria-current={isActive ? "page" : undefined}
+                        className={`block text-sm uppercase tracking-wider font-medium py-2.5 border-b border-white/[0.04] transition-colors ${
+                          isActive
+                            ? "text-[#E7B847]"
+                            : "text-[#F3EEE5] hover:text-[#E7B847]"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    )}
+                  </motion.div>
+                );
+              })}
             </nav>
 
             <motion.div variants={mobileDrawerItemVariants} className="pt-2">

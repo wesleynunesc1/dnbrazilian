@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/config/site";
+import { siteConfig, getTelHref } from "@/lib/config/site";
 import { ClipRevealImage } from "@/components/motion/ClipRevealImage";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import {
@@ -19,7 +19,7 @@ export function VisitUs() {
       className="scroll-mt-24 py-16 md:py-24 bg-[#100F0E] relative border-t border-white/5 overflow-hidden"
     >
       {/* Anchor target for Header's /#contact link */}
-      <span id="contact" className="sr-only scroll-mt-24" aria-hidden="true" />
+      <span id="contact" className="absolute -top-24 left-0 w-0 h-0 pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
@@ -88,9 +88,14 @@ export function VisitUs() {
                   <h4 className="text-[11px] uppercase font-semibold tracking-wider text-[#E7B847] mb-0.5">
                     Address
                   </h4>
-                  <p className="text-sm text-[#F3EEE5] font-normal">
+                  <a
+                    href={siteConfig.location.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm text-[#F3EEE5] hover:text-[#E7B847] font-normal transition-colors"
+                  >
                     {siteConfig.location.fullAddress}
-                  </p>
+                  </a>
                   <p className="text-xs text-[#F3EEE5]/60">
                     {siteConfig.location.city}, {siteConfig.location.state},{" "}
                     {siteConfig.location.country}
@@ -143,9 +148,12 @@ export function VisitUs() {
                     <h4 className="text-[11px] uppercase font-semibold tracking-wider text-[#E7B847] mb-0.5">
                       Phone Number
                     </h4>
-                    <p className="text-sm text-[#F3EEE5] font-normal">
+                    <a
+                      href={getTelHref(siteConfig.contact.phone)}
+                      className="text-sm text-[#F3EEE5] hover:text-[#E7B847] font-normal transition-colors"
+                    >
                       {siteConfig.contact.phone}
-                    </p>
+                    </a>
                   </div>
                 </motion.div>
               )}
