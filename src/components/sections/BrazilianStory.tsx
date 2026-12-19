@@ -62,9 +62,9 @@ export function BrazilianStory() {
                 viewport={VIEWPORT_ONCE}
                 className="flex bg-[#161413] border border-white/10 rounded-xl p-3 shadow-lg items-center gap-3"
               >
-                <div className="relative w-5 h-5">
+                <div className="relative w-5 h-5 shrink-0">
                   <Image
-                    src="/assets/dn/07_icons/gold/icon-sparkles-gold.webp"
+                    src="/assets/dn/07_icons/gold/icon-chef-hat-gold.webp"
                     alt=""
                     fill
                     className="object-contain"
