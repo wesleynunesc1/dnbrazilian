@@ -11,24 +11,34 @@ import {
   VIEWPORT_ONCE,
   cardRevealVariants,
   fadeUpVariants,
+  goldRuleVariants,
   staggerContainer,
 } from "@/lib/motion/presets";
 
+const FEATURED_CATEGORY_IDS = [
+  "brazilian-plates",
+  "sizzling-platters",
+  "brazilian-burgers",
+  "desserts",
+] as const;
+
 export function OurMenu() {
-  // Show primary visual categories that have featured photography
-  const primaryCategories = MENU_CATEGORIES.filter((cat) => cat.image);
+  // Display 4 distinct curated categories in a balanced 2x2 grid
+  const primaryCategories = FEATURED_CATEGORY_IDS.map((id) =>
+    MENU_CATEGORIES.find((cat) => cat.id === id)
+  ).filter((cat): cat is (typeof MENU_CATEGORIES)[number] => Boolean(cat?.image));
 
   return (
-    <section className="py-16 md:py-24 bg-[#100F0E] relative overflow-hidden border-t border-white/5">
+    <section className="py-14 md:py-20 bg-[#100F0E] relative overflow-hidden border-t border-white/5">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-center">
           {/* Left Editorial Header */}
           <motion.div
             variants={staggerContainer(0.08, 0.02)}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
-            className="lg:col-span-4 lg:sticky lg:top-28 space-y-2 md:space-y-4"
+            className="lg:col-span-4 space-y-3 md:space-y-4"
           >
             <motion.p
               variants={fadeUpVariants}
@@ -43,6 +53,11 @@ export function OurMenu() {
             >
               Our <span className="text-[#E7B847] italic">Menu</span>
             </motion.h2>
+
+            <motion.div
+              variants={goldRuleVariants}
+              className="w-10 h-[1.5px] bg-[#E7B847]/70 origin-left"
+            />
 
             <motion.p
               variants={fadeUpVariants}
@@ -69,13 +84,13 @@ export function OurMenu() {
             </motion.div>
           </motion.div>
 
-          {/* Right Category Cards */}
+          {/* Right Category Cards (Balanced 2x2 Grid) */}
           <motion.div
             variants={staggerContainer(0.065, 0.08)}
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_EAGER}
-            className="lg:col-span-8 grid grid-cols-2 gap-3.5 sm:gap-6"
+            className="lg:col-span-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:gap-6"
           >
             {primaryCategories.map((cat) => (
               <motion.div
@@ -90,7 +105,7 @@ export function OurMenu() {
               >
                 <Link
                   href={`/menu?category=${cat.id}`}
-                  className="group block relative h-[180px] sm:h-[260px] md:h-[300px] rounded-xl sm:rounded-2xl overflow-hidden border border-white/[0.08] hover:border-[#E7B847]/50 shadow-md hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)] transition-all duration-300"
+                  className="group block relative h-[185px] sm:h-[245px] md:h-[265px] lg:h-[275px] rounded-xl sm:rounded-2xl overflow-hidden border border-white/[0.08] hover:border-[#E7B847]/50 shadow-md hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)] transition-all duration-300"
                 >
                   {/* Category Photo */}
                   {cat.image && (
